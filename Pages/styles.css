@@ -1,0 +1,171 @@
+/* ----------------------------------------------------------
+   1. COLOURS, FONTS AND SIZES
+   Change a value here and it updates everywhere on the page.
+   ---------------------------------------------------------- */
+:root {
+  /* Brand colours */
+  --offblack: #020d14; /* near-black used for header, hero, footer */
+  --bone:  #f1efea;   /* off-white page background (light mode) */
+  --navy:   #01335a;   /* dark brand colour */
+  --lightblue:  #01abe8;   /* red accent (buttons, element symbols) */
+  --salmon: #ef8484;    /* pink accent */
+  --slate: #5d666d;   /* grey used for secondary text */
+  --line:  #d8d5ce;   /* thin dividing lines */
+  --panel: #e8e5de;   /* background of the alternate (shaded) section */
+
+  /* Colours the page actually uses (these switch in dark mode) */
+  --bg:    var(--bone);
+  --fg:    var(--offblack);
+  --muted: var(--slate);
+  --rule:  var(--line);
+
+  /* Fonts */
+  --font-heading: "Outfit", sans-serif;
+  --font-body:    "Roboto", system-ui, sans-serif;
+
+  /* Layout */
+  --page-width:   1120px;   /* maximum width of page content */
+  --header-height: 68px;
+  --radius:        2px;     /* roundness of buttons (0 = square) */
+
+  /* Phone safe-area handling: leave as is */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ----------------------------------------------------------
+   2. BASE STYLES
+   ---------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+background:  linear-gradient(0deg,rgba(241, 239, 234, 0) 0%, rgba(241, 239, 234, 0.8) 82%), url('Assets/truck_stock_pic.jpg');
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;   /* about 17px */
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------
+   3. NAV BAR STYLING
+   ---------------------------------------------------------- */
+
+ul.topnav {
+  list-style-type: none;
+margin: 50px 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #FFFFFf90;
+      display: flex;
+    justify-content: space-around;
+    font-family: var(--font-heading);
+}
+
+ul.topnav li a {
+  display: block;
+  color: black;
+  text-align: center;
+  padding: 30px;
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+
+button {
+border: solid var(--navy) 2px;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+    font-family: var(--font-heading);
+    width: fit-content;
+padding: 7px;
+font-size: 1rem;
+}
+
+ul.topnav li a:hover:not(.active) {color: var(--navy);}
+
+ul.topnav li a.active {color: var(--salmon);}
+
+ul.topnav li.right {float: right;}
+
+@media screen and (max-width: 600px) {
+  ul.topnav li.right, 
+  ul.topnav li {float: none;}
+}
+
+/* ----------------------------------------------------------
+   4. FRONT PAGE STYLING
+   ---------------------------------------------------------- */
+
+.frontPage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 90%;
+  height: 70vh;
+  display: flex;
+  margin: auto;
+}
+
+.subtitle {
+background: var(--lightblue);
+  text-align: center;
+    font-family: var(--font-heading);
+    width: fit-content;
+padding: 7px;
+font-size: 1.2rem;
+}
+
+.subheading {
+  background: var(--navy);
+width: fit-content;
+  text-align: center;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: white;
+    padding: 5px;
+}
+.b {
+     color: black;
+       background: var(--salmon);
+}
+
+.description {
+  border: solid black 2px;
+  width: 60%;
+  padding: 15px;
+  background: var(--bg);
+}
+
+
+.sectiona {
+  background: var(--bg);
+  padding: 15px;
+  margin: 20px 100px;
+}
+
+.sectionb {
+      background: var(--lightblue);
+  padding: 15px;
+  margin: 20px 100px;
+}
+
+.heading {
+  font-size: 2rem;
+  padding-bottom: 15px;
+
+}
+
+.sectionContent {
+    display: flex;
+}
+
+.sectionContent > p {
+    padding: 10px;
+}

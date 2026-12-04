@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auralis Logistics – Practical logistics for a circular economy</title>
+<style>
+:root{--bg:#fff;--ink:#0d1b24;--muted:#33454f;--tint:#dcf8f5;--card:#f1f6f8;--blue:#0a6cb3;--blue-d:#04406c;--cyan:#16b3e3;--teal:#27e0c9;--line:#cfdde4;--on-blue:#fff;--hero-card:#f3f4f2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d161c;--ink:#eaf3f6;--muted:#b4c6ce;--tint:#0f2d31;--card:#16232b;--blue:#3aa0e6;--blue-d:#05263f;--line:#2b3d47;--hero-card:#1b2830;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d161c;--ink:#eaf3f6;--muted:#b4c6ce;--tint:#0f2d31;--card:#16232b;--blue:#3aa0e6;--blue-d:#05263f;--line:#2b3d47;--hero-card:#1b2830;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Segoe UI",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:"Lexend","Segoe UI",Helvetica,Arial,sans-serif;line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}h3{font-size:1.1rem}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.btn{display:inline-block;padding:.65em 1.4em;border-radius:6px;font-weight:700;text-decoration:none;background:var(--blue);color:#fff;border:2px solid var(--blue)}
+.btn.alt{background:var(--cyan);border-color:var(--cyan);color:#04202e}
+.btn:hover{filter:brightness(1.1)}
+.btn.block{display:block;text-align:center}
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,.92);padding:14px 24px;max-width:1120px;margin:16px auto 0;border-radius:10px;color:#0d1b24}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.2rem "Lexend",sans-serif;letter-spacing:.04em;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#0a6cb3,#27e0c9);display:block}
+.nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:700;font-size:.95rem}
+.nav .intra{color:#0a6cb3}
+/* hero */
+.hero{position:relative;color:#0d1b24;padding:150px 0 80px;background:linear-gradient(115deg,#8fc3e6 0%,#bfe4f0 45%,#7fae6e 100%)}
+.hero:after{content:"";position:absolute;right:4%;bottom:70px;width:min(40%,420px);aspect-ratio:2/1;background:linear-gradient(#fff,#e3eaee);border-radius:10px;box-shadow:0 14px 0 -6px #1b2a33;opacity:.9}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-block;background:#fff;border:1px solid #0a6cb3;border-radius:99px;padding:.2em 1em;font-size:.85rem;font-weight:700;margin-bottom:18px;color:#0d1b24}
+.hero h1{font-size:clamp(1.9rem,4vw,2.8rem);margin:0}
+.hero h1 span{display:inline-block;padding:.15em .5em;margin-bottom:.35em}
+.hero h1 .a{background:#fff}
+.hero h1 .b{background:linear-gradient(90deg,#27e0c9,#9af0e4)}
+.hero .copy{background:var(--hero-card);color:var(--ink);padding:22px 26px;max-width:620px;margin-bottom:24px;border-radius:4px}
+.hero .copy p:last-child{margin:0}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+/* services */
+.services{background:linear-gradient(#dcf8f5,#fff);background:linear-gradient(var(--tint),var(--bg))}
+.center{text-align:center}.center p{margin-inline:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 48px;margin:40px 0}
+.svc{display:flex;gap:16px;align-items:flex-start}
+.ico{flex:none;width:48px;height:48px;border:2px solid var(--blue);border-radius:10px;display:grid;place-items:center;color:var(--blue);background:var(--bg)}
+.ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7}
+.svc p{margin:0;color:var(--muted);font-size:.95rem}
+.svc h3{margin-bottom:.2em}
+/* why */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:36px 0}
+.card{background:var(--card);border-radius:12px;padding:18px}
+.card p{color:var(--muted);margin:0;font-size:.95rem}
+.ph{height:130px;border-radius:8px;margin-bottom:14px;background:linear-gradient(120deg,var(--c1,#c9d6dd),var(--c2,#8fa6b3))}
+/* stories */
+.stories{background:linear-gradient(180deg,#0a7cc4,#04406c);color:#fff}
+.stories h2{text-align:center}
+.story{display:flex;gap:22px;align-items:center;background:var(--bg);color:var(--ink);border-radius:10px;padding:16px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.story .ph{flex:none;width:170px;height:100px;margin:0}
+.story h3{margin-bottom:.3em}.story p{margin:0;color:var(--muted);font-size:.95rem}
+.stories .btn{background:var(--cyan);border-color:var(--cyan);color:#04202e;margin-top:14px}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.split.rev{grid-template-columns:1.2fr 1fr}
+.split .ph{height:280px;margin:0;border-radius:14px}
+.purpose{background:linear-gradient(var(--tint),var(--bg));background:linear-gradient(135deg,var(--tint),var(--bg))}
+/* cta */
+.cta{background:linear-gradient(100deg,#0a7cc4,#04406c);color:#fff;padding:56px 0}
+.cta .split{grid-template-columns:1.4fr 1fr}
+.cta p{color:#e3f2fa}
+.cta .btn{background:var(--cyan);border-color:var(--cyan);color:#04202e}
+.cta .ph{height:150px;--c1:#e7a27a;--c2:#9a5a3c}
+footer{background:var(--card);text-align:center;padding:36px 24px}
+footer small{display:block;max-width:80ch;margin:14px auto 0;color:var(--muted);font-size:.8rem}
+@media(max-width:760px){.split,.split.rev,.cta .split{grid-template-columns:1fr;gap:24px}.story{flex-direction:column;align-items:stretch}.story .ph{width:auto;height:110px}.hero:after{display:none}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Main">
+<a class="logo" href="#top"><i></i>AURALIS</a>
+<ul><li><a href="#story">About us</a></li><li><a href="#team">Our team</a></li><li><a href="#services">Our services</a></li><li><a href="#stories">Success stories</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="intra" href="#contact">Staff intranet</a></nav></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<span class="pill">Practical logistics for a circular economy</span>
+<h1><span class="a">Reliable freight. Coordinated warehousing.</span><br><span class="b">Deliveries that keep your business moving.</span></h1>
+<div class="copy"><p>Auralis Logistics helps organisations across Victoria transport, store and distribute goods while finding practical ways to reduce waste and keep useful materials in circulation.</p>
+<p>From everyday deliveries to carefully staged project shipments, we bring clear communication and thoughtful planning to every handover.</p></div>
+<div class="btns"><a class="btn alt" href="#services">Explore our services</a><a class="btn" href="#contact">Talk to our team</a></div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+<h2 class="center">The right support for every stage of the journey</h2>
+<p class="center">Your logistics needs extend beyond getting goods from one location to another. Stock needs to be stored, deliveries need to match customer schedules, and returned goods and packaging need somewhere to go. We connect these activities through services designed around your operations.</p>
+<div class="grid2">
+<div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg></span><div><h3>Regional freight and distribution</h3><p>Keep goods moving between suppliers, warehouses, customers and project sites.</p></div></div>
+<div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg></span><div><h3>Returns and reusable packaging</h3><p>Coordinate collections and return journeys for reusable crates, pallets, packaging and customer returns.</p></div></div>
+<div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3zM8 20v-6h8v6"/></svg></span><div><h3>Warehousing and storage</h3><p>Give your goods a reliable stop between arrival and dispatch.</p></div></div>
+<div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-14 5M4 12a8 8 0 0114-5M18 3v4h-4M6 21v-4h4"/></svg></span><div><h3>Resource recovery logistics</h3><p>Transport suitable goods and separated materials to reuse, recycling and remanufacturing partners.</p></div></div>
+<div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg></span><div><h3>Last-mile delivery</h3><p>Plan deliveries around customer requirements, site access and agreed delivery windows.</p></div></div>
+<div class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V8l6-4 6 4v12M10 12h4M10 16h4"/></svg></span><div><h3>Project delivery logistics</h3><p>Get equipment and materials where they are needed, when the site is ready.</p></div></div>
+</div>
+<p class="center"><a class="btn" href="#services">View all services</a></p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Why choose Auralis?</h2>
+<div class="cards">
+<div class="card"><div class="ph"></div><h3>Connected services, clearer handovers</h3><p>We coordinate transport, storage, dispatch and returns so each stage supports the next. Clear responsibilities help reduce avoidable delays and confusion.</p></div>
+<div class="card"><div class="ph" style="--c1:#d9b8b0;--c2:#7d5a66"></div><h3>Practical ways to reduce waste</h3><p>We look for opportunities to improve load planning, reduce empty truck journeys, reuse packaging and recover materials. Our focus is on changes that work in everyday operations.</p></div>
+<div class="card"><div class="ph" style="--c1:#e5b980;--c2:#6c4d34"></div><h3>People who take care</h3><p>Our 400-person team brings practical knowledge and work commitment. We value safe operations, respectful relationships and the experience of the people handling your goods.</p></div>
+<div class="card"><div class="ph" style="--c1:#9cc3d6;--c2:#46687a"></div><h3>Communication you can act on</h3><p>We establish requirements early, keep the relevant people informed and work through changes with you. You know who to contact and what happens next.</p></div>
+</div>
+<a class="btn block" href="#story">Learn more</a>
+</div></section>
+
+<section class="stories" id="stories"><div class="wrap">
+<h2>See what better logistics coordination has achieved</h2>
+<div class="story"><div class="ph" style="--c1:#7ccf6b;--c2:#e8793c"></div><div><h3>A more reliable delivery cycle for Harvest Lane Foods</h3><p>Discover how coordinated delivery runs and crate collections helped a regional food wholesaler improve delivery reliability and packaging returns.</p></div></div>
+<div class="story"><div class="ph" style="--c1:#c2a47e;--c2:#4a5360"></div><div><h3>Staged deliveries for Solcrest Energy</h3><p>See how warehousing, site-readiness checks and scheduled dispatch supported a rollout of commercial solar installations across eight sites.</p></div></div>
+<div class="story"><div class="ph" style="--c1:#e6cfa8;--c2:#a8825a"></div><div><h3>A reuse pathway for ReForm Commercial Interiors</h3><p>Learn how early planning and coordinated collections helped redirect furniture and materials from office refurbishment projects towards reuse and recycling.</p></div></div>
+<a class="btn block" href="#stories">View our success stories</a>
+</div></section>
+
+<section id="story"><div class="wrap split">
+<div class="ph" style="--c1:#e6b24c;--c2:#566b79" role="img" aria-label="Placeholder for team photo"></div>
+<div><h2>A company built on a practical belief</h2>
+<p>Auralis Logistics began five years ago with a belief that freight and distribution could grow while treating people, materials and the environment with respect.</p>
+<p>Today, we are a 400-person Victorian business supporting customers with regional freight, warehousing and last-mile distribution. As we grow, we remain focused on reliable service, responsible operations and lasting working relationships.</p>
+<a class="btn" href="#story">Discover our story</a></div>
+</div></section>
+
+<section class="purpose"><div class="wrap split rev">
+<div><h2>A clear purpose behind every journey</h2>
+<p>Our mission is to move goods efficiently while reducing waste, extending value and looking after the people who make the work happen.</p>
+<p>Our vision is to be a trusted logistics partner for a more circular Australian economy.</p>
+<a class="btn" href="#story">Learn about our mission, vision and values</a></div>
+<div class="ph" style="--c1:#f2a43a;--c2:#e8e2d8" role="img" aria-label="Placeholder photo"></div>
+</div></section>
+
+<section id="team"><div class="wrap split">
+<div class="ph" style="--c1:#f08a3c;--c2:#44505a" role="img" aria-label="Placeholder for leadership photo"></div>
+<div><h2>Meet the people guiding Auralis Logistics</h2>
+<p>Our leadership team brings together expertise in operations, finance, people and business development. They work closely with employees, contractors and customers to guide growth and improve how we deliver.</p>
+<a class="btn" href="#team">Meet our leadership team</a></div>
+</div></section>
+
+<section class="cta" id="contact"><div class="wrap split">
+<div><h2>Let’s get your next move underway</h2>
+<p>Need regular freight support, warehouse capacity or logistics for an upcoming project?</p>
+<p>Tell us what needs to move, the collection and delivery locations, your timing and any handling requirements. Our team will help you explore a practical arrangement.</p>
+<a class="btn" href="mailto:hello@example.com">Contact our team</a></div>
+<div class="ph" role="img" aria-label="Placeholder photo"></div>
+</div></section>
+</main>
+
+<footer><a class="logo" href="#top" style="justify-content:center"><i></i>AURALIS</a>
+<small>Please note: Auralis Logistics is a fictional business created for learning purposes. Customer organisations, projects, results and other information within this website are all simulated for educational purposes.</small></footer>
+</body>
+</html>
