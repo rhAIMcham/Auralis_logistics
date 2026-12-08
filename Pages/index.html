@@ -8,7 +8,195 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="styles.css">
+<style>
+/* ----------------------------------------------------------
+   1. COLOURS, FONTS AND SIZES
+   Change a value here and it updates everywhere on the page.
+   ---------------------------------------------------------- */
+:root {
+  /* Brand colours */
+  --offblack: #020d14; /* near-black used for header, hero, footer */
+  --bone:  #f1efea;   /* off-white page background (light mode) */
+  --navy:   #01335a;   /* dark brand colour */
+  --lightblue:  #01abe8;   /* red accent (buttons, element symbols) */
+  --salmon: #ef8484;    /* pink accent */
+  --slate: #5d666d;   /* grey used for secondary text */
+  --line:  #d8d5ce;   /* thin dividing lines */
+  --panel: #e8e5de;   /* background of the alternate (shaded) section */
+
+  /* Colours the page actually uses (these switch in dark mode) */
+  --bg:    var(--bone);
+  --fg:    var(--offblack);
+  --muted: var(--slate);
+  --rule:  var(--line);
+
+  /* Fonts */
+  --font-heading: "Outfit", sans-serif;
+  --font-body:    "Roboto", system-ui, sans-serif;
+
+  /* Layout */
+  --page-width:   1120px;   /* maximum width of page content */
+  --header-height: 68px;
+  --radius:        2px;     /* roundness of buttons (0 = square) */
+
+  /* Phone safe-area handling: leave as is */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ----------------------------------------------------------
+   2. BASE STYLES
+   ---------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(0deg,rgba(241, 239, 234, 0) 0%, rgba(241, 239, 234, 0.8) 82%), url('Assets/truck_stock_pic.jpg');
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;   /* about 17px */
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------
+   3. NAV BAR STYLING
+   ---------------------------------------------------------- */
+ul.topnav {
+  list-style-type: none;
+  margin: 50px 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #FFFFFf90;
+  display: flex;
+  justify-content: space-around;
+  font-family: var(--font-heading);
+}
+ul.topnav li a {
+  display: block;
+  color: black;
+  text-align: center;
+  padding: 30px;
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+button {
+  border: solid var(--navy) 2px;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  font-family: var(--font-heading);
+  width: fit-content;
+  padding: 7px;
+  font-size: 1rem;
+}
+ul.topnav li a:hover:not(.active) {color: var(--navy);}
+ul.topnav li a.active {color: var(--salmon);}
+ul.topnav li.right {float: right;}
+@media screen and (max-width: 600px) {
+  ul.topnav li.right,
+  ul.topnav li {float: none;}
+}
+
+/* ----------------------------------------------------------
+   4. FRONT PAGE STYLING
+   ---------------------------------------------------------- */
+.frontPage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 90%;
+  height: 70vh;
+  margin: auto;
+}
+.subtitle {
+  background: var(--lightblue);
+  text-align: center;
+  font-family: var(--font-heading);
+  width: fit-content;
+  padding: 7px;
+  font-size: 1.2rem;
+}
+.subheading {
+  background: var(--navy);
+  width: fit-content;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: white;
+  padding: 5px;
+}
+.b {
+  color: black;
+  background: var(--salmon);
+}
+.description {
+  border: solid black 2px;
+  width: 60%;
+  padding: 15px;
+  background: var(--bg);
+}
+.sectiona {
+  background: var(--bg);
+  padding: 15px;
+  margin: 20px 100px;
+}
+.sectionb {
+  background: var(--lightblue);
+  padding: 15px;
+  margin: 20px 100px;
+}
+.heading {
+  font-size: 2rem;
+  padding-bottom: 15px;
+}
+.sectionContent {
+  display: flex;
+}
+.sectionContent > p {
+  padding: 10px;
+}
+
+/* ----------------------------------------------------------
+   5. PAGE SECTIONS
+   ---------------------------------------------------------- */
+section { scroll-margin-top: 20px; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.split { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; }
+.heading, h3 { font-family: var(--font-heading); }
+.right { text-align: right; }
+.card { background: white; border: solid var(--navy) 2px; padding: 15px; }
+.image { display: grid; place-items: center; min-height: 220px; background: var(--panel); border: dashed var(--slate) 2px; color: var(--offblack); margin-bottom: 10px; }
+.story { margin-bottom: 20px; }
+form { display: flex; flex-direction: column; gap: 10px; }
+input, textarea { width: 100%; padding: 8px; font: inherit; border: solid var(--navy) 2px; }
+footer { background: var(--offblack); color: white; padding: 30px; text-align: center; }
+
+@media screen and (max-width: 900px) {
+  ul.topnav { flex-wrap: wrap; margin: 0 0 20px; }
+  ul.topnav li a { padding: 12px; font-size: 1.1rem; }
+  .frontPage { height: auto; min-height: 70vh; gap: 12px; }
+  .subheading { font-size: 2rem; }
+  .description { width: 100%; }
+  .sectiona, .sectionb { margin: 20px; }
+}
+
+/* ----------------------------------------------------------
+   6. EXTRA ROOM FOR DETAIL
+   ---------------------------------------------------------- */
+section.sectiona, section.sectionb { padding: 50px 40px; }
+section p { margin-bottom: 14px; max-width: 75ch; }
+section h3 { margin: 10px 0; }
+.card { padding: 25px; }
+.detail { margin-top: 35px; }
+.detail ul { padding-left: 20px; }
+@media screen and (max-width: 600px) { section.sectiona, section.sectionb { padding: 25px 15px; } }
+</style>
 </head>
 <body>
 <ul class="topnav">
@@ -17,9 +205,9 @@
   <li><a href="#ourteam">Our team</a></li>
   <li><a href="#successstories">Success stories</a></li>
   <li><a href="#contact">Contact</a></li>
-    <li><a href="#staffintranet">Staff intranet</a></li>
+  <li><a href="#staffintranet">Staff intranet</a></li>
 </ul>
-<div class="frontPage">
+<div class="frontPage" id="home">
     <div class="subtitle">
     <p>Practical logistics for a circular economy</p>
     </div>
@@ -34,37 +222,319 @@
     <p>From everyday deliveries to carefully staged project shipments, we bring clear communication and thoughtful planning to every handover.</p>
     </div>
     <div class="button-bar">
-    <button>Explore our services</button>
-    <button>Talk to our team</button>
+    <button onclick="location.hash='aboutus'">Explore our services</button>
+    <button onclick="location.hash='contact'">Talk to our team</button>
     </div>
 </div>
-<section class="sectiona">
-    <div class="heading left">
-        Heading left
+<!-- ABOUT US -->
+<section id="aboutus" class="sectiona">
+    <h2 class="heading left">About us</h2>
+     <div class="description">
+    <p>Auralis Logistics is a Victorian freight, warehousing and last-mile distribution business. We help organisations move goods effiviently while reducing waste, keeping useful materials in circulation and looking after the people who make each delivery possible.</p>
+    <p>From regional producers to manufacturers and growing retail businesses, our customers rely on us to connect the different parts of their supply chain. We bring practical planning, reliable service and care to every handover.</p>
     </div>
-    <div class="sectionContent">
-    <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-    </p>
-    <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-    </p>
+    <div class="split">
+        <div>
+            <p>Auralis Logistics began five years ago with a straightforward belief: a logistics business could grow while treating people, materials and the environment with respect.
+
+Our founder and Chief Executive Officer, Nadia Karimi, saw opportunities to improve how goods moved through regional Victoria. Unnecessary journeys, disposable packaging and poorly coordinated deliveries created costs for businesses and avoidable pressure on drivers, warehouse teams and customers.
+
+She established Auralis to offer a more considered approach. That meant planning routes carefully, communicating clearly and finding practical ways to reuse packaging and recover materials.
+
+Today, Auralis has grown into a 400+ person business. Our work spans regional freight, warehousing, local distribution and the movement of goods and materials for reuse, recycling and remanufacturing.
+
+As we have grown, our purpose has stayed the same: move goods efficiently, reduce waste and protect the value of both materials and people’s work.</p>
+            <p>Our mission
+
+To move goods efficiently while reducing waste, extending value and looking after the people who make the work happen.
+
+We put this mission into practice through thoughtful transport planning, responsible warehouse operations and reliable working relationships with customers, employees, contractors and suppliers.
+
+Our vision
+
+To be a trusted logistics partner for a more circular Australian economy, where goods move efficiently, useful materials stay in circulation and growth creates lasting value for people and communities.</p>
+            <p>
+                People first
+
+Safe, respectful work is central to how we operate. We value the knowledge of our employees and contractors, listen to frontline feedback and support people to develop their capabilities as the business grows.
+
+Circular in practice
+
+We look for practical ways to keep products, packaging and materials in use. This includes reusable packaging, return collections and transport that connects businesses with reuse, recycling and remanufacturing partners.
+
+Efficient by design
+
+We plan for better outcomes from the start. We aim to coordinate routes, loads, storage and delivery schedules efficiently. We also strive to reduce unnecessary handling, avoidable delays and empty truck journeys.
+
+Reliable in every handover
+
+Every collection, warehouse transfer and delivery involves someone relying on us. We focus on clear responsibilities, accurate information and timely communication so customers and colleagues know what to expect.
+            </p>
+            <p>What comes next
+
+Our next stage of growth is about strengthening the systems, skills and services that support dependable logistics.
+
+We are focused on improving coordination across our operations, expanding practical packaging reuse initiatives and using better information to guide decisions. We also look for opportunities to introduce electric and lower-emission vehicles where routes, loads and charging arrangements make them suitable.
+We know improvement takes planning and follow-through. We assess new initiatives against service needs, operational risks, commercial value and their impact on our people.</p>
+        </div>
+        <div class="image">[About us image]</div>
+    </div>
+    <div class="grid">
+        <article class="card"><h3>[Service 1]</h3><p>[Description]</p><p>[Further detail]</p></article>
+        <article class="card"><h3>[Service 2]</h3><p>[Description]</p><p>[Further detail]</p></article>
+        <article class="card"><h3>[Service 3]</h3><p>[Description]</p><p>[Further detail]</p></article>
+    </div>
+    <div class="detail">
+        <h3>[Our story]</h3>
+        <p>[Our story: paragraph 1]</p>
+        <p>[Our story: paragraph 2]</p>
+        <p>[Our story: paragraph 3]</p>
+    </div>
+    <div class="detail">
+        <h3>[Our approach to the circular economy]</h3>
+        <p>[Our approach to the circular economy: paragraph 1]</p>
+        <p>[Our approach to the circular economy: paragraph 2]</p>
+        <ul><li>[Key point 1]</li><li>[Key point 2]</li><li>[Key point 3]</li></ul>
+    </div>
+    <div class="detail">
+        <h3>[Areas we service]</h3>
+        <p>[Areas we service: paragraph 1]</p>
+        <ul><li>[Key point 1]</li><li>[Key point 2]</li><li>[Key point 3]</li></ul>
     </div>
 </section>
-<section class="sectionb">
-    <div class="heading right">
-        Heading right
+
+<!-- OUR TEAM -->
+<section id="ourteam" class="sectionb">
+    <h2 class="heading right">Our team</h2>
+    <p>The people behind our progress
+
+Leadership team
+
+Growing a dependable logistics business takes clear direction, practical judgement and an understanding of the work happening each day.
+
+Our leadership team works across operations, finance and people management to keep Auralis moving forward. Supported by our marketing and communications function, they connect our business priorities with the needs of customers, employees, contractors and community partners.</p>
+    <p>[Team background]</p>
+    <div class="grid">
+        <article class="card"><div class="image">[Photo]</div><h3>Nadia Karimi</h3><p>Founder & Chief Executive Officer</p><p>Nadia founded Auralis Logistics with a clear ambition: to build a freight and distribution business that could grow without treating people, materials or the environment as disposable.
+
+Over five years, she has led Auralis from a small regional operator to a 400-person logistics business. Throughout that growth, she has kept the company focused on reliable service, practical circular-economy initiatives and good work.</p><p>
+Nadia leads business strategy, customer and partner relationships, and decisions about the company’s future direction. She works with the leadership team to assess new opportunities and make sure growth is supported by the right people, systems and operational capacity.
+She believes responsible logistics is built through everyday decisions: how routes are planned, how people are treated and what happens to materials after the first delivery.</p></article>
+        <article class="card"><div class="image">[Photo]</div><h3>[Name 2]</h3><p>[Role]</p><p>[Short bio]</p><p>Daniel Murray
+
+Founder & Chief Executive Officer
+
+Daniel leads the operational teams that keep Auralis moving each day. His responsibilities span order coordination, warehousing, transport and service delivery across the network.
+
+He works closely with depot teams, drivers, warehouse employees and contractors to coordinate resources and maintain reliable handovers. His focus is practical: safe operations, fewer avoidable kilometres, less wasted material and deliveries that meet agreed requirements.
+
+Daniel also leads operational improvement initiatives. He brings frontline employees into planning, helps teams test new processes and reviews whether changes are delivering the intended results.
+
+When customer requirements or project schedules change, Daniel helps teams understand the operational impact and agree a workable response.</p></article>
+        <article class="card"><div class="image">[Photo]</div><h3>[Name 3]</h3><p>[Role]</p><p>[Short bio]</p><p>## Tom Walsh
+
+Chief Financial Officer
+
+Tom leads financial planning, reporting, supplier governance and investment analysis at Auralis Logistics.
+
+As the business has grown, he has helped Nadia and the leadership team understand the financial implications of their decisions. His work supports investment in service quality, workforce capability and the company’s circular-economy commitments.
+
+Tom works with operational leaders to develop budgets, review costs and assess proposed projects. He looks beyond the initial purchase price to consider ongoing expenses, operational risks and the value an investment can deliver over time.
+
+His approach is practical and transparent: understand the numbers, identify risks early and direct resources towards improvements that strengthen the business.</p></article>
+        <article class="card"><div class="image">[Photo]</div><h3>[Name 4]</h3><p>[Role]</p><p>[Short bio]</p><p>## Mei Chen
+
+Head of People & Culture
+
+Mei is responsible for workforce capability, employee experience and supporting a safe, respectful workplace across Auralis Logistics.
+
+She works with leaders and frontline teams to strengthen communication, identify development needs and build practical career pathways. Her focus is on making sure business growth is supported by people who have the skills, information and support to do their work well.
+
+Mei helps managers plan for changes that affect employees, including new processes, systems and ways of working. She encourages early consultation and makes space for feedback from the people most affected.
+
+She believes a people-first culture is demonstrated through everyday actions, including listening carefully and following through on commitments.</p></article>
     </div>
-    <div class="sectionContent">
-    <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-    </p>
-    <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-    </p>
-     <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-    </p>
+    <div class="detail">
+        <h3>Supporting our leadership team</h3>
+        <p>Luca Russo
+
+Executive Assistant to the CEO
+
+Luca supports Nadia and the leadership team with customer communications, tender presentations, social content and stories about Auralis’s operational and sustainability initiatives.
+
+They work with colleagues across the business to turn detailed information into clear, useful messages for customers, employees and community partners.
+
+Luca’s role includes gathering project updates, coordinating contributions to communications and checking that messages accurately reflect what the business has achieved. They help explain the practical value of Auralia Logistics’ services and the people behind them.</p>
+        <p>## Sara Robinson
+
+Operations Manager
+
+Sara oversees Auralis Logistics’ supply chain, warehousing and transportation workflows. She plays a vital part in helping to ensure goods are moved safely and efficiently within the relevant budgets.
+
+Sara’s role includes monitoring operational expenses and identifying strategic savings through vendor negotiations and process optimisation.
+
+From optimising delivery routes and negotiating freight rates to supervising warehouse staff and empowering them with training, Sara has been a key driver in growing operations.</p>
+    </div>
+    <div class="detail">
+        <h3>Working together to deliver better outcomes</h3>
+        <p>
+
+Our team brings different perspectives to shared decisions. Operations considers how a change will work on the ground. Finance assesses affordability and value. People and Culture considers workforce needs, while communications helps keep stakeholders informed. Together, these perspectives help Auralis Logistics plan improvements, manage risks and grow responsibly.</p>
+        <p>[Join our team: paragraph 2]</p>
     </div>
 </section>
+
+<!-- SUCCESS STORIES -->
+<section id="successstories" class="sectiona">
+    <h2 class="heading left">Success stories</h2>
+    <p>Every customer has a different mix of delivery commitments, operational pressures and opportunities to improve.
+        <br>
+        These stories show how Auralis Logistics brings people, planning and practical changes together to improve the movement of goods and materials.
+    </p>
+    <article class="card story split">
+        <div class="image">[Story 1 image]</div>
+        <div>
+            <h3>A more reliable delivert cycle for Harvest Lane Foods</h3>
+            <p>Harvest Lane Foods supplies packaged, shelf-stable food products from regional Victorian producers to independent retailers.
+
+As its customer base expanded, delivery arrangements became harder to coordinate. Some retailers received several small deliveries each week, while others experienced inconsistent arrival times. Empty reusable crates were collected irregularly, leaving the business purchasing replacement packaging to maintain supply.
+
+Harvest Lane needed a more dependable delivery cycle and better control of its reusable crates.</p>
+            <p>Auralis Logistics worked with the customer’s order-processing team, warehouse staff and retail contacts to map the existing delivery and return process. Together, we introduced a 12-week pilot covering a selected group of delivery routes.
+
+The pilot established:
+
+Agreed order cut-off times and delivery windows
+Consolidated delivery runs for nearby retailers
+Crate collections alongside suitable outbound deliveries
+A simple record of crates dispatched, collected and awaiting return
+Weekly reviews to resolve missed collections and delivery issues</p>
+            <p>By the final four weeks of the pilot:
+
+Deliveries arriving within agreed windows increased from 88% to 96%
+The proportion of crates returned within 14 days increased from 62% to 89%
+Single-use transit packaging purchases for the pilot routes fell by 24%</p>
+            <p>Delivery and crate-return results were compared with the four weeks before the pilot. Packaging purchases were measured per 100 orders to account for changes in order volume. Harvest Lane gained a clearer delivery rhythm, better packaging availability and fewer last-minute arrangements.</p>
+        </div>
+    </article>
+    <article class="card story split">
+        <div class="image">[Story 2 image]</div>
+        <div>
+            <h3>Co-ordinating staged deliveries for Solcrest Energy</h3>
+            <p>The challenge
+                Equipment was arriving from multiple suppliers, but several installation sites had limited secure storage. Changes to site readiness also meant delivery dates needed regular adjustment.
+
+Solcrest needed a way to receive and hold equipment, then release it in line with confirmed installation schedules.
+
+## Our approach
+
+Auralis Logistics worked with Solcrest Energy’s project manager, procurement coordinator and installation supervisors to develop a staged logistics plan. The team established:
+
+- A consolidated schedule of expected supplier deliveries
+- Warehouse receiving checks against agreed equipment lists
+- Separate storage allocations for each installation site
+- A site-readiness check before dispatch
+- Confirmed delivery windows and unloading contacts
+- A change log showing revised dates, responsibilities and approvals
+
+## The results
+
+Across the four-month rollout:
+
+- **47 of 48 scheduled site deliveries arrived within their agreed windows**
+- **No deliveries were turned away because a site was unprepared to receive them**
+- **All eight installation sites received their equipment through the staged delivery process**
+
+When one delivery was delayed, the agreed escalation process allowed Solcrest Energy to adjust the receiving arrangements before the vehicle arrived. The project team also gained a shared view of equipment availability, helping it coordinate warehouse dispatch with installation activity.
+            </p>
+            <p>[What we did]</p>
+            <p>[The result]</p>
+            <p>[More detail and key figures]</p>
+        </div>
+    </article>
+    <article class="card story split">
+        <div class="image">[Story 3 image]</div>
+        <div>
+            <h3>Creating a reuse pathway for ReForm Commercial Interiors</h3>
+            <p>The challenge
+                ReForm Commercial Interiors was managing office refurbishment projects that generated surplus desks, chairs, shelving and other materials.
+
+Some items were suitable for reuse, but removal deadlines were tight. Without a confirmed recipient or collection plan, usable furniture could enter the same disposal stream as damaged materials.
+
+ReForm wanted a more organised recovery process that would fit its project schedules.
+
+## Our approach
+
+Auralis Logistics worked with ReForm’s site managers, receiving community organisations and recycling partners to plan collections before each site’s clearance deadline.
+
+The process included:
+
+- An inventory identifying items potentially suitable for reuse
+- Recipient confirmation before furniture was allocated for delivery
+- Separate handling arrangements for reusable items and recyclable materials
+- Temporary storage where recipient delivery dates did not match site clearance dates
+- Collection and delivery records, supported by weight records where available
+
+## The results
+
+Across three refurbishment projects completed over six months:
+
+- **186 furniture items were delivered to community organisations for reuse**
+- **A further 11.4 tonnes of separated material were accepted by recycling partners**
+- **All three sites met their agreed clearance deadlines**
+
+The furniture count and recycling tonnage were recorded separately to avoid counting the same material twice. Items without a confirmed reuse or recycling pathway remained outside the reported recovery results. ReForm Commercial Interiors gained a repeatable process for coordinating recovery alongside its normal project activities.
+            </p>
+            <p>[What we did]</p>
+            <p>[The result]</p>
+            <p>[More detail and key figures]</p>
+        </div>
+    </article>
+    <div class="detail">
+        <h3>What could better logistics co-ordination achieve for your business?</h3>
+        <p>Whether your priority is dependable deliveries, a complex project rollout or a practical resue initiative, we can help you explore the logistics behind it.</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sectionb">
+    <h2 class="heading right">Contact</h2>
+    <div class="split">
+        <div>
+            <p>Phone: 1300 123 456</p>
+            <p>Email: hello@auralislogistics.com.au</p>
+            <p>Office hours: 9am-6pm Monday-Friday & 10am-4pm Saturdays</p>
+            <p>Address: 782 Auralis Street, Markham, Victoria</p>
+        </div>
+        <!-- Connect this form to a form service or server before launch -->
+        <form>
+            <label>Name <input type="text" name="name" autocomplete="name"></label>
+            <label>Email <input type="email" name="email" autocomplete="email"></label>
+            <label>Message <textarea name="message" rows="5"></textarea></label>
+            <button type="button">Send message</button>
+        </form>
+    </div>
+</section>
+
+<!-- STAFF INTRANET -->
+<section id="staffintranet" class="sectiona">
+    <h2 class="heading left">Staff intranet</h2>
+    <p>[Staff-only notice]</p>
+    <!-- Point this link to your secured intranet. Keep private content off this public page. -->
+    <p><a href="#">[Staff sign-in link]</a></p>
+    <div class="detail">
+        <h3>[Public notices for staff]</h3>
+        <p>[Public notices for staff: paragraph 1]</p>
+    </div>
+    <div class="detail">
+        <h3>[Help with signing in]</h3>
+        <p>[Help with signing in: paragraph 1]</p>
+        <p>[Help with signing in: paragraph 2]</p>
+    </div>
+</section>
+
+<footer>
+    <p>Auralis Logistics | [Footer details]</p>
+</footer>
 </body>
+</html>
