@@ -91,7 +91,7 @@ nav a:hover {
   padding: 80px max(20px, calc(50% - 540px));
   background:
     linear-gradient(#f1efea99, #f1efea),
-    url('Assets/truck_stock_pic.jpg') center / cover;
+    url('https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/truck_stock_pic.jpg') center / cover;
 }
 .tag {
   width: fit-content;
@@ -145,20 +145,28 @@ section:nth-of-type(even) {
   border-radius: 12px;
 }
 .card h3 {
-  margin-top: 0;
+  margin-top: 20px;
 }
 .story {
   margin-bottom: 24px;
 }
 .image {
-  display: grid;
-  place-items: center;
-  height: 200px;
-  margin-bottom: 18px;
-  background: #e8e5de;
-  border-radius: 8px;
+grid-template: 100% / 100%;  /* makes the grid cell match the box */
+  overflow: hidden; 
 }
 
+.headshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           /* fills the box without stretching */
+  object-position: center top; /* keeps the top of the photo, so heads stay in */
+}
+.successStory {
+        width: 100%;
+    height: 60%;
+    object-fit: cover;
+    object-position: center top;
+}
 /* ===== 7. CONTACT ===== */
 .contacts {
   list-style: none;
@@ -261,22 +269,22 @@ footer p {
 <p>Growing a dependable logistics business takes clear direction, practical judgement and an understanding of the work happening each day.</p>
 <p>Our leadership team works across operations, finance and people management to keep Auralis moving forward. Supported by our marketing and communications function, they connect our business priorities with the needs of customers, employees, contractors and community partners.</p>
 <div class="grid">
-<article class="card"><div class="image">[Photo]</div><h3>Nadia Karimi</h3><p class="role">Founder & Chief Executive Officer</p>
+<article class="card"><div class="image"><img class="headshot" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/founder_ceo2.png"></div><h3>Nadia Karimi</h3><p class="role">Founder & Chief Executive Officer</p>
 <p>Nadia founded Auralis Logistics with a clear ambition: to build a freight and distribution business that could grow without treating people, materials or the environment as disposable.</p>
 <p>Over five years, she has led Auralis from a small regional operator to a 400-person logistics business. Throughout that growth, she has kept the company focused on reliable service, practical circular-economy initiatives and good work.</p>
 <p>Nadia leads business strategy, customer and partner relationships, and decisions about the company’s future direction. She works with the leadership team to assess new opportunities and make sure growth is supported by the right people, systems and operational capacity.</p>
 <p>She believes responsible logistics is built through everyday decisions: how routes are planned, how people are treated and what happens to materials after the first delivery.</p></article>
-<article class="card"><div class="image">[Photo]</div><h3>Daniel Murray</h3><p class="role">Founder & Chief Executive Officer</p>
+<article class="card"><div class="image"><img class="headshot" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/founder_ceo1.png"></div><h3>Daniel Murray</h3><p class="role">Founder & Chief Executive Officer</p>
 <p>Daniel leads the operational teams that keep Auralis moving each day. His responsibilities span order coordination, warehousing, transport and service delivery across the network.</p>
 <p>He works closely with depot teams, drivers, warehouse employees and contractors to coordinate resources and maintain reliable handovers. His focus is practical: safe operations, fewer avoidable kilometres, less wasted material and deliveries that meet agreed requirements.</p>
 <p>Daniel also leads operational improvement initiatives. He brings frontline employees into planning, helps teams test new processes and reviews whether changes are delivering the intended results.</p>
 <p>When customer requirements or project schedules change, Daniel helps teams understand the operational impact and agree a workable response.</p></article>
-<article class="card"><div class="image">[Photo]</div><h3>Tom Walsh</h3><p class="role">Chief Financial Officer</p>
+<article class="card"><div class="image"><img class="headshot" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/cfo.png"></div><h3>Tom Walsh</h3><p class="role">Chief Financial Officer</p>
 <p>Tom leads financial planning, reporting, supplier governance and investment analysis at Auralis Logistics.</p>
 <p>As the business has grown, he has helped Nadia and the leadership team understand the financial implications of their decisions. His work supports investment in service quality, workforce capability and the company’s circular-economy commitments.</p>
 <p>Tom works with operational leaders to develop budgets, review costs and assess proposed projects. He looks beyond the initial purchase price to consider ongoing expenses, operational risks and the value an investment can deliver over time.</p>
 <p>His approach is practical and transparent: understand the numbers, identify risks early and direct resources towards improvements that strengthen the business.</p></article>
-<article class="card"><div class="image">[Photo]</div><h3>Mei Chen</h3><p class="role">Head of People & Culture</p>
+<article class="card"><div class="image"><img class="headshot" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/head_p%26c.png"></div><h3>Mei Chen</h3><p class="role">Head of People & Culture</p>
 <p>Mei is responsible for workforce capability, employee experience and supporting a safe, respectful workplace across Auralis Logistics.</p>
 <p>She works with leaders and frontline teams to strengthen communication, identify development needs and build practical career pathways. Her focus is on making sure business growth is supported by people who have the skills, information and support to do their work well.</p>
 <p>Mei helps managers plan for changes that affect employees, including new processes, systems and ways of working. She encourages early consultation and makes space for feedback from the people most affected.</p>
@@ -302,7 +310,7 @@ footer p {
 <p>Every customer has a different mix of delivery commitments, operational pressures and opportunities to improve.</p>
 <p>These stories show how Auralis Logistics brings people, planning and practical changes together to improve the movement of goods and materials.</p>
 
-<article class="card story"><div class="image">[Story 1 image]</div>
+<article class="card story"><div class="image"><img class="successStory" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/fruit_delivery.jpg"></div>
 <h3>A more reliable delivery cycle for Harvest Lane Foods</h3>
 <h4>The challenge</h4>
 <p>Harvest Lane Foods supplies packaged, shelf-stable food products from regional Victorian producers to independent retailers.</p>
@@ -317,7 +325,7 @@ footer p {
 <ul><li><b>Deliveries arriving within agreed windows increased from 88% to 96%</b></li><li><b>The proportion of crates returned within 14 days increased from 62% to 89%</b></li><li><b>Single-use transit packaging purchases for the pilot routes fell by 24%</b></li></ul>
 <p>Delivery and crate-return results were compared with the four weeks before the pilot. Packaging purchases were measured per 100 orders to account for changes in order volume. Harvest Lane gained a clearer delivery rhythm, better packaging availability and fewer last-minute arrangements.</p></article>
 
-<article class="card story"><div class="image">[Story 2 image]</div>
+<article class="card story"><div class="image"><img class="successStory" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/solar_panel.jpg"></div>
 <h3>Coordinating staged deliveries for Solcrest Energy</h3>
 <h4>The challenge</h4>
 <p>Equipment was arriving from multiple suppliers, but several installation sites had limited secure storage. Changes to site readiness also meant delivery dates needed regular adjustment.</p>
@@ -330,7 +338,7 @@ footer p {
 <ul><li><b>47 of 48 scheduled site deliveries arrived within their agreed windows</b></li><li><b>No deliveries were turned away because a site was unprepared to receive them</b></li><li><b>All eight installation sites received their equipment through the staged delivery process</b></li></ul>
 <p>When one delivery was delayed, the agreed escalation process allowed Solcrest Energy to adjust the receiving arrangements before the vehicle arrived. The project team also gained a shared view of equipment availability, helping it coordinate warehouse dispatch with installation activity.</p></article>
 
-<article class="card story"><div class="image">[Story 3 image]</div>
+<article class="card story"><div class="image"><img class="successStory" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/construction.jpg"></div>
 <h3>Creating a reuse pathway for ReForm Commercial Interiors</h3>
 <h4>The challenge</h4>
 <p>ReForm Commercial Interiors was managing office refurbishment projects that generated surplus desks, chairs, shelving and other materials.</p>
