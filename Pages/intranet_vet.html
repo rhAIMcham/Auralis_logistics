@@ -153,14 +153,16 @@ section:nth-of-type(even) {
   margin-bottom: 24px;
 }
 .image {
-  display: grid;
-  place-items: center;
-  height: 200px;
-  margin-bottom: 18px;
-  background: #e8e5de;
-  border-radius: 8px;
+grid-template: 100% / 100%;  /* makes the grid cell match the box */
+  overflow: hidden; 
 }
 
+.imgDisplay {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           /* fills the box without stretching */
+  object-position: center top; /* keeps the top of the photo, so heads stay in */
+}
 /* ===== 7. CONTACT ===== */
 .contacts {
   list-style: none;
@@ -230,13 +232,13 @@ footer p {
 
     <section>
 <div class="grid">
-<article class="card"><div class="image">[Photo]</div><h3>Policies and procedures</h3>
+<article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/policies.jpg"></div><h3>Policies and procedures</h3>
 <p>View company policies and procedures that Auralis staff need to follow.</p>
 <button class="button">View</button></article>
-<article class="card"><div class="image">[Photo]</div><h3>Organisational chart</h3>
+<article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/org-circle.jpg"></div><h3>Organisational chart</h3>
 <p>Take a detailed look at Auralis Logistics' staff and structure</p>
 <button class="button">View</button></article>
-<article class="card"><div class="image">[Photo]</div><h3>Templates</h3>
+<article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/templates.jpg"></div><h3>Templates</h3>
 <p>Download templates you can use to help you prepare project documents.</p>
 <button class="button">View</button></article>
 </div>
@@ -246,7 +248,7 @@ footer p {
 <h2>Information on current projects</h2>
 <p>Discover the projects that Auralis Project is working on that are relevant to your role.</p>
 <p>Gain key background information on the projects, view key project files and more.</p>
-<div class="image">[Photo]</div>
+<div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/org.jpg"></div>
 <button class="button">Download information</button>
 </section>
 
