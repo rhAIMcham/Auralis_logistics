@@ -90,13 +90,13 @@ nav a:hover {
 .hero {
   padding: 80px max(20px, calc(50% - 540px));
   background:
-    linear-gradient(#f1efea99, #f1efea),
-    url('https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/truck_stock_pic.jpg') center / cover;
+    /* linear-gradient(#f1efea99, #f1efea), */
+    url('https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/truck_hero.jpg') center / cover;
 }
 .tag {
   width: fit-content;
   padding: 6px 12px;
-  background: var(--blue);
+  background: var(--blue) !important;
 }
 h1 {
   width: fit-content;
@@ -111,6 +111,11 @@ h1 {
 .title-two {
   background: var(--salmon);
   color: black;
+}
+.hero > p {
+    width: 50%;
+    background: white;
+    padding: 10px;
 }
 .button {
   display: inline-block;
