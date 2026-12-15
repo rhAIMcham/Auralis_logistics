@@ -219,8 +219,13 @@ footer p {
     font-size: 0.7rem;
 }
 .download-pop-up {
-    width: 100px;
-    border: red solid 2px;
+    background: var(--pale-blue);
+    z-index: 1;
+    padding: 20px;
+}
+
+.download-pop-up > h2 {
+color: black;
 }
 
 .hidden {
@@ -248,27 +253,39 @@ footer p {
 <article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/policies.jpg"></div><h3>Policies and procedures</h3>
 <p>View company policies and procedures that Auralis staff need to follow.</p>
 <button class="button" onclick="toggleItem('policiesAndProcedures')">View</button></article>
-<div class="download-pop-up hidden" id="policiesAndProcedures">
-    <button class="button"><a href="#">Item name</a></button>
-    <button class="button"><a href="#">Item name</a></button>
-    <button class="button"><a href="#">Item name</a></button>
-</div>
+
 <article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/org-circle.jpg"></div><h3>Organisational chart</h3>
 <p>Take a detailed look at Auralis Logistics' staff and structure</p>
-<button class="button" onclick="toggleItem('policiesAndProcedures')">View</button></article>
-<div class="download-pop-up hidden" id="orgChart">
-    <button class="button"><a href="#">Item name</a></button>
-    <button class="button"><a href="#">Item name</a></button>
-    <button class="button"><a href="#">Item name</a></button>
-</div>
+<button class="button" onclick="toggleItem('orgChart')">View</button></article>
+
 <article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/templates.jpg"></div><h3>Templates</h3>
 <p>Download templates you can use to help you prepare project documents.</p>
-<button class="button">View</button></article>
-<div class="download-pop-up hidden" id="templates">
+<button class="button" onclick="toggleItem('templates')">View</button></article>
+
+<article class="download-pop-up hidden card" id="policiesAndProcedures">
+    <div>
+    <h2>Policies and procedures</h2>
+<p>Navigate through these files and download them as needed.</p></div>
     <button class="button"><a href="#">Item name</a></button>
     <button class="button"><a href="#">Item name</a></button>
     <button class="button"><a href="#">Item name</a></button>
-</div>
+    </article>
+<article class="download-pop-up hidden" id="orgChart">
+        <div>
+    <h2>Organisational chart</h2>
+<p>Navigate through these files and download them as needed.</p></div>
+    <button class="button"><a href="#">Item name</a></button>
+    <button class="button"><a href="#">Item name</a></button>
+    <button class="button"><a href="#">Item name</a></button>
+        </article>
+<article class="download-pop-up hidden card" id="templates">
+        <div>
+    <h2>Templates</h2>
+<p>Navigate through these files and download them as needed.</p></div>
+    <button class="button"><a href="#">Item name</a></button>
+    <button class="button"><a href="#">Item name</a></button>
+    <button class="button"><a href="#">Item name</a></button>
+</article>
 </div>
 </section>
 
@@ -286,18 +303,9 @@ footer p {
     const orgChart = document.getElementById("orgChart");
     const templates = document.getElementById("templates");
 
-function displayCard() {
-orgChart.classList.remove('hidden');
-orgChart.classList.add('showme');
-}
-
   function toggleItem(id) {
-    const element = document.getElementById(id);
-    if (element.style.display === 'none') {
-      element.style.display = 'block';
-    } else {
-      element.style.display = 'none';
-    }
+
+ document.getElementById(id).classList.toggle('hidden');
   }
 </script>
 </html>
