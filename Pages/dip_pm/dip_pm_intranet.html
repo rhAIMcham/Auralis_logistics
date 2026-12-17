@@ -245,6 +245,32 @@ color: black;
 .right {
    grid-column: 3;
 }
+@media (width < 768px) {
+  #grid1 {
+  grid-column: 1;
+   grid-row: 1;
+  }
+.left {
+   grid-column: 1;
+   grid-row: 2;
+}
+#grid2 {
+  grid-column: 1;
+   grid-row: 3;
+}
+.middle {
+   grid-column: 1;
+   grid-row: 4;
+}
+#grid3 {
+     grid-column: 1;
+   grid-row: 5;
+}
+.right {
+   grid-column: 1;
+   grid-row: 6;
+}
+}
 </style>
 </head>
 <body>
@@ -259,15 +285,15 @@ color: black;
 
     <section>
 <div class="grid">
-<article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/policies.jpg"></div><h3>Policies and procedures</h3>
+<article class="card" id="grid1"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/policies.jpg"></div><h3>Policies and procedures</h3>
 <p>View company policies and procedures that Auralis staff need to follow.</p>
 <button class="button" onclick="toggleItem('policiesAndProcedures')">View</button></article>
 
-<article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/org-circle.jpg"></div><h3>Guides and Resources</h3>
+<article class="card" id="grid2"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/org-circle.jpg"></div><h3>Guides and Resources</h3>
 <p>Information to help you in your role</p>
 <button class="button" onclick="toggleItem('guidesAndResources')">View</button></article>
 
-<article class="card"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/templates.jpg"></div><h3>Templates</h3>
+<article class="card" id="grid3"><div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/templates.jpg"></div><h3>Templates</h3>
 <p>Download templates you can use to help you prepare project documents.</p>
 <button class="button" onclick="toggleItem('templates')">View</button></article>
 
