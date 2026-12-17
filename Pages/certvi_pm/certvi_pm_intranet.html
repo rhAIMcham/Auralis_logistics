@@ -236,6 +236,15 @@ color: black;
     display: block;
     position: absolute;
 }
+.left {
+   grid-column: 1;
+}
+.middle {
+   grid-column: 2;
+}
+.right {
+   grid-column: 3;
+}
 </style>
 </head>
 <body>
@@ -262,7 +271,7 @@ color: black;
 <p>Download templates you can use to help you prepare project documents.</p>
 <button class="button" onclick="toggleItem('templates')">View</button></article>
 
-<article class="download-pop-up hidden card" id="policiesAndProcedures">
+<article class="download-pop-up hidden card left" id="policiesAndProcedures">
     <div>
     <h2>Policies and procedures</h2>
 <p>Navigate through these files and download them as needed.</p></div>
@@ -270,7 +279,7 @@ color: black;
     <button class="button"><a href="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB40920+Cert+IV+PM+Practice+2026/Simulation+Resources/Auralis_Workplace_Policies_Compliance_Extracts_v1.0.pdf">Auralis Workplace Policies and Compliance Extracts</a></button>
     <button class="button"><a href="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB40920+Cert+IV+PM+Practice+2026/Simulation+Resources/Auralis_Project_Management_Policy_Procedures_v1.0.pdf">Auralis Project Management Policy and Procedures</a></button>
     </article>
-<article class="download-pop-up hidden" id="guidesAndResources">
+<article class="download-pop-up hidden middle" id="guidesAndResources">
         <div>
     <h2>Guides and resources</h2>
 <p>Navigate through these files and download them as needed.</p></div>
@@ -278,7 +287,7 @@ color: black;
     <button class="button"><a href="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB40920+Cert+IV+PM+Practice+2026/Simulation+Resources/Auralis_Business_Plan_Objectives_v1.0.pdf">Auralis Business Plan and Objectives</a></button>
     <button class="button"><a href="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB40920+Cert+IV+PM+Practice+2026/Simulation+Resources/Auralis_External_Supplier_Catalogue_v1.0.pdf">Auralis External Supplier Catalogue</a></button>
         </article>
-<article class="download-pop-up hidden card" id="templates">
+<article class="download-pop-up hidden card right" id="templates">
         <div>
     <h2>Templates</h2>
 <p>There are no templates currently available.</p></div>
