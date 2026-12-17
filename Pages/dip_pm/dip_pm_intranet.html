@@ -228,6 +228,14 @@ footer p {
 color: black;
 }
 
+.currentProjects {
+  display: flex;
+}
+
+.current-project {
+  margin: 10px;
+}
+
 .hidden {
     display: none;
 }
@@ -270,6 +278,10 @@ color: black;
    grid-column: 1;
    grid-row: 6;
 }
+.currentProjects {
+  flex-direction: column;
+}
+
 }
 </style>
 </head>
@@ -329,7 +341,30 @@ color: black;
 <p>Discover the projects that Auralis Project is working on that are relevant to your role.</p>
 <p>Gain key background information on the projects, view key project files and more.</p>
 <div class="image"><img class="imgDisplay" src="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB50820+Diploma+Of+Project+Management+2026/Simulation+website+images/org.jpg"></div>
-<button class="button">Download information</button>
+<button class="button" onclick="toggleItem('projects')">Download information</button>
+
+<article class="download-pop-up hidden card" id="projects">
+        <div>
+    <h2>Current Projects</h2>
+<p>Navigate through these files and download them as needed.</p></div>
+<div class="currentProjects">
+<div class="current-project">
+  <div>
+  <h3>Supply Chain and Logistics Convention</h3>
+</div>
+    <button class="button"><a href="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB40920+Cert+IV+PM+Practice+2026/Simulation+Resources/Convention_Business_Case_v1.0.pdf">Convention Exhibitor Business Case</a></button>
+    <button class="button"><a href="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB40920+Cert+IV+PM+Practice+2026/Simulation+Resources/Convention_Exhibitor_Prospectus_v1.0.pdf">Convention Exhibitor Prospectus</a></button>
+</div>
+<div class="current-project">
+<div>
+  <h3>Employee Wellness Program</h3>
+</div>
+    <button class="button"><a href="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB40920+Cert+IV+PM+Practice+2026/Simulation+Resources/Auralis_Employee_Engagement_Survey_v1.0.pdf">Employee Engagement Survey Report</a></button>
+    <button class="button"><a href="https://s3.ap-southeast-2.amazonaws.com/learn.aim.com.au/BSB40920+Cert+IV+PM+Practice+2026/Simulation+Resources/Wellness_Business_Case_v1.0.pdf">Employee Wellness Business Case</a></button>
+</div>  
+</div>
+</div>
+</article>
 </section>
 
 </body>
@@ -337,6 +372,7 @@ color: black;
     const policiesAndProcedures = document.getElementById("policiesAndProcedures");
     const guidesAndResources = document.getElementById("guidesAndResources");
     const templates = document.getElementById("templates");
+    const projects = document.getElementById("projects");
 
   function toggleItem(id) {
 
